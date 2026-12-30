@@ -384,23 +384,6 @@ if (allCeremonies.length) {
   blocks.push(`<section><h2>${esc(W.functions)}</h2><div class="diamond">&#9670;</div><div class="sched">${schedHtml}</div></section>`);
 }
 
-if (DATA.venue && DATA.venue.name) {
-  const extras = (DATA.extraVenues || []).map(v => `
-    <div class="family-card">
-      <strong>${esc(v.label)}</strong>
-      <p>${esc(v.name)}<br>${esc(v.address)}</p>
-    </div>
-  `).join("");
-  blocks.push(`<section><h2>${esc(W.venue)}</h2><div class="diamond">&#9670;</div><div class="family-grid">
-    <div class="family-card">
-      <strong>Saturday, 23 January 2027 • Reception &amp; Dinner</strong>
-      <p>${esc(DATA.venue.name)}<br>${esc(DATA.venue.address)}</p>
-      ${DATA.venue.maps ? `<a class="btn" href="${esc(DATA.venue.maps)}" target="_blank" rel="noopener">${esc(W.directions)}</a>` : ""}
-    </div>
-    ${extras}
-  </div></section>`);
-}
-
 if (DATA.story) {
   blocks.push(`<section><h2>${esc(W.story)}</h2><p class="small">${esc(DATA.story)}</p></section>`);
 }
